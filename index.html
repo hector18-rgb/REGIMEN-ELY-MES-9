@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4a1124">
+  <meta name="description" content="Tu plan del Mes 9, Ely: del 10 de diciembre de 2026 al 10 de enero de 2027, con menú, plan para las fiestas, ejercicio y calendario.">
+  <title>Mes 9 · Elizabeth Hernández Mayoral</title>
+  <style>
+    :root {
+      --garnet-950: #2e0c18;
+      --garnet-900: #4a1124;
+      --garnet-800: #6e1a31;
+      --garnet-700: #8f2540;
+      --garnet-500: #c24b60;
+      --garnet-100: #fbe6e9;
+      --pine-950: #0b241b;
+      --pine-900: #0f3226;
+      --pine-800: #17493a;
+      --pine-700: #1f6350;
+      --pine-100: #e2f0e8;
+      --gold-700: #8a6220;
+      --gold-500: #c9993f;
+      --gold-300: #e7c97f;
+      --gold-100: #f8edd2;
+      --frost: #f6f8f5;
+      --snow: #ffffff;
+      --line: #e2e6df;
+      --ink: #2a2327;
+      --muted: #655d62;
+      --amber: #8f5a10;
+      --amber-soft: #fdf1d6;
+      --red: #a23a3a;
+      --red-soft: #fbe7e6;
+      --shadow: 0 18px 44px rgba(46,12,24,.14);
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--frost);
+      font-family: var(--sans);
+      line-height: 1.62;
+    }
+    a { color: inherit; }
+    button, summary { font: inherit; }
+    :focus-visible { outline: 3px solid var(--gold-500); outline-offset: 3px; }
+    .skip-link { position: absolute; top: -4rem; left: 1rem; z-index: 100; padding: .7rem 1rem; border-radius: 10px; background: var(--snow); color: var(--garnet-900); }
+    .skip-link:focus { top: 1rem; }
+    .shell { width: min(1160px, calc(100% - 32px)); margin-inline: auto; }
+
+    /* ---------- barra superior ---------- */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      border-bottom: 2px solid var(--gold-500);
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(12px);
+    }
+    .topbar-inner { min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--garnet-900); }
+    .brand-mark {
+      position: relative; width: 38px; height: 38px; display: grid; place-items: center;
+      border-radius: 50%; color: var(--snow); font-family: var(--serif); font-size: 1.25rem; font-weight: 700;
+      background: radial-gradient(circle at 30% 25%, var(--garnet-500), var(--garnet-800) 70%);
+      box-shadow: inset 0 0 0 2px var(--gold-300), 0 6px 14px rgba(110,26,49,.28);
+    }
+    .brand-mark::before { content: ""; position: absolute; top: -5px; left: 50%; width: 10px; height: 6px; transform: translateX(-50%); border-radius: 2px 2px 0 0; background: var(--gold-500); }
+    .nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav a { white-space: nowrap; text-decoration: none; font-size: .87rem; font-weight: 700; color: var(--muted); padding: .55rem .72rem; border-radius: 999px; }
+    .nav a:hover { color: var(--garnet-900); background: var(--gold-100); }
+
+    /* ---------- portada navideña ---------- */
+    .hero {
+      position: relative; overflow: hidden; color: var(--snow);
+      padding: 0 0 56px;
+      background:
+        radial-gradient(ellipse at 85% 0%, rgba(231,201,127,.20), transparent 38rem),
+        linear-gradient(160deg, var(--garnet-950) 0%, var(--garnet-900) 46%, var(--pine-900) 100%);
+    }
+    .lights { position: relative; height: 66px; margin-bottom: 18px; }
+    .lights svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .lights path { fill: none; stroke: var(--gold-700); stroke-width: 2; vector-effect: non-scaling-stroke; }
+    .bulb {
+      position: absolute; width: 12px; height: 17px; margin-left: -6px;
+      border-radius: 50% 50% 46% 46% / 56% 56% 44% 44%;
+      background: var(--c); box-shadow: 0 0 14px 3px var(--c);
+      animation: twinkle 3.6s ease-in-out infinite; animation-delay: var(--d);
+    }
+    .bulb::before { content: ""; position: absolute; left: 50%; top: -5px; width: 6px; height: 6px; transform: translateX(-50%); background: var(--gold-700); border-radius: 1px; }
+    @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .38; } }
+    .snow { position: absolute; inset: 0; pointer-events: none; }
+    .snow i { position: absolute; top: -12px; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%; background: rgba(255,255,255,.78); animation: fall var(--t) linear infinite; animation-delay: var(--w); }
+    @keyframes fall { to { transform: translate3d(var(--dx), 110vh, 0); } }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.4fr .8fr; gap: 34px; align-items: stretch; }
+    .eyebrow { margin: 0 0 14px; color: var(--gold-300); font-size: .98rem; font-weight: 700; letter-spacing: .02em; }
+    h1, h2, h3 { font-family: var(--serif); color: var(--garnet-950); line-height: 1.14; }
+    h1 { max-width: 760px; margin: 0; color: var(--snow); font-size: clamp(2.3rem, 5.4vw, 4.5rem); font-weight: 700; letter-spacing: -.02em; }
+    .hero-copy { max-width: 700px; margin: 22px 0 0; font-size: 1.1rem; color: rgba(255,255,255,.84); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .pill { padding: .5rem .78rem; border: 1px solid rgba(231,201,127,.5); border-radius: 999px; background: rgba(255,255,255,.08); font-size: .88rem; font-weight: 650; color: var(--snow); }
+    .pill.gold { background: var(--gold-500); border-color: var(--gold-500); color: var(--garnet-950); font-weight: 800; }
+    .phase-now { display: none; margin-top: 18px; padding: .6rem .9rem; border-left: 4px solid var(--gold-300); background: rgba(255,255,255,.08); border-radius: 0 10px 10px 0; font-size: .95rem; }
+    .phase-now.on { display: block; }
+    .weight-card {
+      position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 360px; padding: 30px; border-radius: var(--radius-xl); color: var(--garnet-950);
+      background: linear-gradient(180deg, #fffdf6, var(--gold-100));
+      box-shadow: var(--shadow); border: 2px solid var(--gold-300);
+    }
+    .weight-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: repeating-linear-gradient(90deg, var(--garnet-700) 0 18px, var(--snow) 18px 26px); }
+    .weight-card small { margin-top: 10px; color: var(--muted); font-weight: 700; }
+    .weight { margin: 6px 0 0; font-family: var(--serif); font-size: clamp(3.6rem, 7vw, 5.4rem); font-weight: 700; letter-spacing: -.03em; line-height: 1; color: var(--garnet-800); }
+    .weight span { font-size: 1.15rem; letter-spacing: 0; color: var(--muted); }
+    .delta { padding-top: 20px; border-top: 1px solid rgba(138,98,32,.28); }
+    .delta strong { display: block; font-size: 1.08rem; color: var(--pine-800); }
+    .delta p { margin: 7px 0 0; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- secciones ---------- */
+    section { padding: 42px 0; scroll-margin-top: 84px; }
+    .section-head { display: grid; grid-template-columns: .75fr 1.25fr; gap: 30px; margin-bottom: 26px; }
+    .section-number { display: inline-block; color: var(--garnet-700); font-weight: 800; font-size: .92rem; padding-bottom: 3px; border-bottom: 2px solid var(--gold-500); }
+    h2 { margin: 10px 0 0; font-size: clamp(1.8rem, 3.8vw, 2.9rem); font-weight: 700; letter-spacing: -.015em; }
+    h3 { font-size: 1.12rem; }
+    .section-intro { align-self: end; margin: 0; max-width: 62ch; color: var(--muted); font-size: 1.02rem; }
+    .card { border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--snow); box-shadow: 0 8px 26px rgba(46,12,24,.06); }
+    .card-pad { padding: clamp(22px, 4vw, 32px); }
+    .card-pad > h3:first-child { margin-top: 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+    .stack { margin-top: 18px; }
+    .notice { padding: 20px 22px; border-left: 5px solid var(--garnet-500); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: var(--garnet-100); }
+    .notice h3 { margin: 0 0 7px; font-size: 1.1rem; }
+    .notice p { margin: 0; }
+    .notice p + p { margin-top: 8px; }
+    .notice.green { background: var(--pine-100); border-color: var(--pine-700); }
+    .notice.amber { background: var(--amber-soft); border-color: var(--gold-700); }
+    .notice.gold { background: var(--gold-100); border-color: var(--gold-500); }
+    .checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 13px; }
+    .checklist li { display: grid; grid-template-columns: 28px 1fr; gap: 11px; align-items: start; }
+    .checklist li::before { content: "✓"; display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; color: var(--snow); background: var(--pine-700); font-size: .8rem; font-weight: 900; }
+    .mini-card { padding: 22px; border-top: 4px solid var(--pine-700); }
+    .mini-card:nth-child(2) { border-top-color: var(--gold-500); }
+    .mini-card:nth-child(3) { border-top-color: var(--garnet-700); }
+    .mini-card .kicker { color: var(--garnet-700); font-size: .92rem; font-weight: 800; }
+    .mini-card strong { display: block; margin-top: 5px; font-family: var(--serif); color: var(--garnet-950); font-size: 1.55rem; line-height: 1.15; }
+    .mini-card p { margin: 8px 0 0; color: var(--muted); font-size: .92rem; }
+
+    .macro-grid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; }
+    .macro { padding: 22px 18px; border-radius: var(--radius-lg); color: var(--snow); background: var(--garnet-800); }
+    .macro:nth-child(2) { background: var(--pine-800); }
+    .macro:nth-child(3) { background: var(--gold-700); }
+    .macro:nth-child(4) { background: #5b2a4e; }
+    .macro:nth-child(5) { background: var(--pine-700); }
+    .macro small { display: block; color: rgba(255,255,255,.82); font-weight: 700; }
+    .macro strong { display: block; margin-top: 4px; font-family: var(--serif); font-size: 1.6rem; line-height: 1.1; }
+    .formula { margin-top: 18px; padding: 18px 20px; color: var(--muted); font-size: .93rem; }
+    .formula b { color: var(--garnet-900); }
+
+    .meal-note { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .meal-note span { padding: .5rem .72rem; border-radius: 999px; background: var(--pine-100); color: var(--pine-900); font-size: .86rem; font-weight: 700; }
+    .days { display: grid; gap: 14px; }
+    details.day { overflow: hidden; }
+    details.day summary { list-style: none; display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center; padding: 18px 22px; cursor: pointer; background: var(--snow); }
+    details.day summary::-webkit-details-marker { display: none; }
+    details.day summary::after { content: "+"; color: var(--garnet-700); font-weight: 900; font-size: 1.5rem; line-height: 1; }
+    details.day[open] summary::after { content: "–"; }
+    details.day[open] summary { border-bottom: 1px solid var(--line); background: linear-gradient(90deg, var(--gold-100), var(--snow) 60%); }
+    .day-title strong { display: block; font-family: var(--serif); color: var(--garnet-950); font-size: 1.15rem; }
+    .day-title span { color: var(--muted); font-size: .88rem; }
+    .day-total { color: var(--pine-800); font-size: .87rem; font-weight: 800; }
+    .meals { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; background: var(--line); }
+    .meal { padding: 22px; background: var(--snow); }
+    .meal-time { color: var(--garnet-700); font-size: .88rem; font-weight: 800; }
+    .meal h3 { margin: 6px 0 10px; font-size: 1.1rem; }
+    .meal ul { margin: 0; padding-left: 1.08rem; color: var(--muted); font-size: .9rem; }
+    .meal-macros { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--pine-800); font-size: .83rem; font-weight: 800; }
+    .day-foot { padding: 14px 22px; background: var(--frost); color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+    .day-foot ul { margin: 6px 0 0; padding-left: 1.1rem; }
+    .day-foot b { color: var(--garnet-900); }
+
+    .phases { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+    .phase { padding: 22px; border-top: 5px solid var(--pine-700); }
+    .phase:nth-child(2) { border-top-color: var(--garnet-700); background: linear-gradient(180deg, var(--garnet-100), var(--snow) 55%); }
+    .phase:nth-child(3) { border-top-color: var(--gold-500); }
+    .phase .when { color: var(--garnet-700); font-weight: 800; font-size: .92rem; }
+    .phase strong { display: block; margin-top: 3px; font-family: var(--serif); font-size: 1.3rem; color: var(--garnet-950); }
+    .phase p { margin: 8px 0 0; color: var(--muted); font-size: .92rem; }
+
+    .veg-table, .history-table, .fiesta-table { width: 100%; border-collapse: collapse; }
+    .veg-table th, .veg-table td, .history-table th, .history-table td, .fiesta-table th, .fiesta-table td { padding: 13px 15px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    .veg-table th, .history-table th, .fiesta-table th { color: var(--garnet-900); background: var(--gold-100); font-size: .88rem; font-weight: 800; }
+    .veg-table td, .history-table td, .fiesta-table td { font-size: .91rem; }
+    .veg-table tr:last-child td, .history-table tr:last-child td, .fiesta-table tr:last-child td { border-bottom: 0; }
+    .fiesta-table td:first-child { font-weight: 750; color: var(--garnet-950); min-width: 190px; }
+    .tag { display: inline-block; padding: .22rem .6rem; border-radius: 999px; font-size: .8rem; font-weight: 800; white-space: nowrap; }
+    .tag.ok { background: var(--pine-100); color: var(--pine-900); }
+    .tag.care { background: var(--amber-soft); color: var(--amber); }
+    .tag.no { background: var(--red-soft); color: var(--red); }
+    .table-wrap { overflow-x: auto; }
+
+    .routine-layout { display: grid; grid-template-columns: .72fr 1.28fr; gap: 18px; }
+    .routine-meta { align-self: start; position: sticky; top: 90px; padding: 26px; color: var(--snow); background: linear-gradient(150deg, var(--pine-950), var(--pine-700)); border-color: var(--gold-500); }
+    .routine-meta h3 { color: var(--snow); margin: 0 0 12px; }
+    .routine-meta p { color: rgba(255,255,255,.82); }
+    .routine-meta dl { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 24px 0 0; }
+    .routine-meta dt { color: var(--gold-300); font-size: .82rem; font-weight: 700; }
+    .routine-meta dd { margin: 2px 0 0; font-weight: 800; }
+    .exercise-list { padding: 16px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; background: var(--frost); }
+    .exercise { display: grid; grid-template-columns: 42px 1fr; gap: 8px 12px; align-content: start; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--snow); }
+    .exercise:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .exercise-num { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: var(--snow); background: var(--garnet-800); box-shadow: inset 0 0 0 2px var(--gold-300); font-size: .88rem; font-weight: 800; }
+    .exercise strong { display: block; color: var(--garnet-950); }
+    .exercise span { color: var(--muted); font-size: .86rem; }
+    .exercise .exercise-num { color: var(--snow); font-size: .88rem; }
+    .exercise .exercise-reps { grid-column: 2; justify-self: start; padding: .27rem .6rem; border-radius: 999px; white-space: nowrap; color: var(--garnet-900); background: var(--gold-100); font-weight: 800; }
+    .exercise-link { grid-column: 2; justify-self: start; display: inline-flex; align-items: center; padding: .46rem .75rem; border-radius: 999px; color: var(--snow); background: var(--pine-800); text-decoration: none; font-size: .8rem; font-weight: 800; }
+    .exercise-link:hover { background: var(--garnet-700); }
+    .exercise-source { margin: 14px 2px 0; color: var(--muted); font-size: .85rem; }
+    .weeks { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 18px; }
+    .week { padding: 18px; }
+    .week strong { color: var(--garnet-950); }
+    .week p { margin: 7px 0 0; color: var(--muted); font-size: .88rem; }
+    .movement-plan { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-top: 18px; }
+    .movement-day { padding: 17px; }
+    .movement-day strong { display: block; color: var(--garnet-950); }
+    .movement-day span { color: var(--muted); font-size: .86rem; }
+
+    .audit-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+    .audit { padding: 18px; }
+    .audit b { display: block; color: var(--garnet-950); }
+    .audit span { color: var(--muted); font-size: .88rem; }
+    .red-flags { margin-top: 18px; background: var(--red-soft); border-color: var(--red); }
+    .red-flags h3 { color: var(--red); }
+
+    .history-table .current { background: var(--gold-100); font-weight: 800; }
+    .history-table .up { color: var(--red); }
+    .history-table .down { color: var(--pine-800); }
+    .history-explain { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+
+    .photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+    .photo-card { overflow: hidden; margin: 0; }
+    .photo-card.newest { border: 2px solid var(--gold-500); box-shadow: 0 12px 34px rgba(138,98,32,.22); }
+    .photo-frame { aspect-ratio: 9 / 16; max-height: 780px; overflow: hidden; background: var(--frost); }
+    .photo-frame img { width: 100%; height: 100%; object-fit: contain; object-position: center top; display: block; }
+    .photo-caption { padding: 16px 18px; }
+    .photo-caption strong { display: block; color: var(--garnet-950); }
+    .photo-caption span { color: var(--muted); font-size: .88rem; }
+
+    .shopping { columns: 3 260px; column-gap: 18px; }
+    .shopping-group { break-inside: avoid; display: inline-block; width: 100%; margin-bottom: 18px; padding: 21px; }
+    .shopping-group h3 { margin: 0 0 10px; font-size: 1.05rem; }
+    .shopping-group ul { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: .9rem; }
+    .shopping-group.festive { border-color: var(--gold-500); background: var(--gold-100); }
+    .source-list { margin: 0; padding-left: 1.2rem; color: var(--muted); }
+    .source-list li { margin-bottom: 4px; }
+    .source-list a { color: var(--garnet-700); font-weight: 700; }
+
+    footer { margin-top: 38px; padding: 38px 0 48px; color: rgba(255,255,255,.8); background: linear-gradient(160deg, var(--garnet-950), var(--pine-950)); border-top: 4px solid var(--gold-500); }
+    footer .shell { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; }
+    footer strong { display: block; color: var(--snow); font-family: var(--serif); font-size: 1.15rem; }
+    footer p { max-width: 740px; margin: 7px 0 0; font-size: .88rem; }
+    footer a { color: var(--gold-300); }
+
+    @media (max-width: 940px) {
+      .hero-grid, .section-head, .routine-layout { grid-template-columns: 1fr; }
+      .routine-meta { position: static; }
+      .macro-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .meals { grid-template-columns: 1fr; }
+      .movement-plan { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .audit-grid, .phases, .weeks { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .weight-card { min-height: 290px; }
+      .photo-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 720px) {
+      .shell { width: min(100% - 22px, 1160px); }
+      .nav { display: none; }
+      .hero-grid { gap: 22px; }
+      .grid-2, .grid-3, .history-explain, .photo-grid, .phases, .weeks, .audit-grid, .movement-plan { grid-template-columns: 1fr; }
+      .macro-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .macro:last-child { grid-column: 1 / -1; }
+      details.day summary { grid-template-columns: 1fr auto; }
+      .day-total { grid-column: 1; grid-row: 2; }
+      details.day summary::after { grid-column: 2; grid-row: 1 / 3; }
+      .exercise-list { grid-template-columns: 1fr; }
+      .exercise { grid-template-columns: 40px 1fr; }
+      .exercise:last-child:nth-child(odd) { grid-column: auto; }
+      footer .shell { flex-direction: column; align-items: flex-start; }
+      .bulb:nth-child(even) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .bulb { animation: none; }
+      .snow { display: none; }
+    }
+    @media print {
+      body { background: white; font-size: 10.5pt; }
+      .topbar, .snow, .lights { display: none !important; }
+      .shell { width: 100%; }
+      .hero { color: var(--ink); background: none; padding-top: 15px; }
+      h1 { color: var(--garnet-950); }
+      .hero-copy, .eyebrow { color: var(--ink); }
+      .pill { color: var(--ink); border-color: var(--line); background: none; }
+      .hero-grid { grid-template-columns: 1.2fr .8fr; }
+      .weight-card { min-height: 230px; box-shadow: none; }
+      section { padding: 22px 0; break-inside: avoid; }
+      .card { box-shadow: none; }
+      details.day { break-inside: avoid; }
+      details.day:not([open]) > *:not(summary) { display: block; }
+      details.day summary::after { display: none; }
+      .meals { grid-template-columns: repeat(3,1fr); }
+      a { text-decoration: none; }
+      footer { margin-top: 15px; }
+    }
+
+    /* ---------- versión interactiva ---------- */
+    .quick { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: -34px; position: relative; z-index: 2; }
+    .quick a { display: block; padding: 22px; text-decoration: none; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--snow); box-shadow: var(--shadow); color: inherit; }
+    .quick a:hover { border-color: var(--gold-500); }
+    .quick .ico { display: block; font-size: 2rem; line-height: 1; }
+    .quick strong { display: block; margin-top: 10px; font-family: var(--serif); font-size: 1.25rem; color: var(--garnet-950); }
+    .quick span.t { display: block; margin-top: 4px; color: var(--muted); font-size: .92rem; }
+    .quick .go { display: inline-block; margin-top: 10px; color: var(--garnet-700); font-weight: 800; font-size: .9rem; }
+    .tiers { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin-top: 18px; }
+    .tier { padding: 20px; border-top: 5px solid var(--pine-700); }
+    .tier:nth-child(2) { border-top-color: var(--gold-500); }
+    .tier:nth-child(3) { border-top-color: var(--garnet-700); }
+    .tier b { display: block; color: var(--garnet-700); }
+    .tier strong { display: block; margin: 3px 0 6px; font-family: var(--serif); font-size: 1.45rem; color: var(--garnet-950); }
+    .tier p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .macro .cap { display: block; margin-top: 8px; color: rgba(255,255,255,.86); font-size: .82rem; line-height: 1.35; }
+    details.simple { margin-top: 18px; padding: 0; }
+    details.simple summary { cursor: pointer; padding: 16px 20px; font-weight: 800; color: var(--garnet-800); list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+    details.simple summary::-webkit-details-marker { display: none; }
+    details.simple summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--garnet-700); }
+    details.simple[open] summary::after { content: "–"; }
+    details.simple .body { padding: 0 20px 18px; color: var(--muted); font-size: .93rem; }
+    .tabs { margin-top: 6px; }
+    .tablist { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tablist button { cursor: pointer; border: 1px solid var(--line); background: var(--snow); color: var(--garnet-900); padding: .62rem 1rem; border-radius: 999px; font-weight: 800; font-size: .95rem; }
+    .tablist button:hover { border-color: var(--gold-500); }
+    .tablist button[aria-selected="true"] { background: var(--garnet-800); border-color: var(--garnet-800); color: var(--snow); box-shadow: inset 0 0 0 2px var(--gold-300); }
+    .tabpanel { overflow: hidden; }
+    .tabpanel[hidden] { display: none; }
+    .panel-head { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; align-items: center; padding: 18px 22px; border-bottom: 1px solid var(--line); background: linear-gradient(90deg, var(--gold-100), var(--snow) 65%); }
+    .panel-head strong { display: block; font-family: var(--serif); color: var(--garnet-950); font-size: 1.2rem; }
+    .panel-head span.s { color: var(--muted); font-size: .9rem; }
+    .rules { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+    .rule { padding: 18px; }
+    .rule .ico { font-size: 1.7rem; line-height: 1; }
+    .rule b { display: block; margin-top: 8px; color: var(--garnet-950); }
+    .rule span.t { color: var(--muted); font-size: .9rem; }
+    .semaforo { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+    .sem { padding: 20px; border-top: 6px solid var(--pine-700); }
+    .sem.care { border-top-color: var(--gold-500); background: linear-gradient(180deg, var(--amber-soft), var(--snow) 40%); }
+    .sem.no { border-top-color: var(--red); background: linear-gradient(180deg, var(--red-soft), var(--snow) 40%); }
+    .sem.ok { background: linear-gradient(180deg, var(--pine-100), var(--snow) 40%); }
+    .sem h3 { margin: 0 0 4px; font-size: 1.2rem; }
+    .sem .sub { margin: 0 0 10px; color: var(--muted); font-size: .88rem; }
+    .sem ul { margin: 0; padding-left: 1.1rem; font-size: .92rem; }
+    .sem li { margin-bottom: 7px; }
+    .sem li small { display: block; color: var(--muted); font-size: .82rem; }
+    .cal-wrap { padding: clamp(18px, 3vw, 28px); }
+    .cal-head, .cal { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 6px; }
+    .cal-head span { text-align: center; color: var(--muted); font-weight: 800; font-size: .82rem; padding-bottom: 2px; }
+    .cal button, .cal i { min-height: 64px; border-radius: 12px; }
+    .cal i { visibility: hidden; }
+    .cal button { cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border: 1px solid var(--line); background: var(--frost); color: var(--ink); font-weight: 800; padding: 4px; }
+    .cal button small { font-weight: 700; color: var(--muted); font-size: .68rem; line-height: 1; }
+    .cal button .em { font-size: 1.05rem; line-height: 1; min-height: 1.05rem; }
+    .cal button[aria-pressed="true"] { background: var(--pine-700); border-color: var(--pine-700); color: var(--snow); }
+    .cal button[aria-pressed="true"] small { color: rgba(255,255,255,.85); }
+    .cal button.today { box-shadow: 0 0 0 3px var(--gold-500); }
+    .cal button.fest { background: var(--gold-100); border-color: var(--gold-300); }
+    .cal button.fest[aria-pressed="true"] { background: var(--pine-700); }
+    .counter { margin-top: 18px; display: grid; gap: 8px; }
+    .counter .bar { height: 14px; border-radius: 999px; background: var(--line); overflow: hidden; position: relative; }
+    .counter .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--pine-700), var(--gold-500)); transition: width .35s ease; }
+    .counter .bar b { position: absolute; top: -2px; bottom: -2px; left: 85%; width: 2px; background: var(--garnet-700); }
+    .counter p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .counter strong { color: var(--garnet-900); }
+    .cal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .btn { cursor: pointer; border: 1px solid var(--line); background: var(--snow); color: var(--garnet-900); padding: .55rem .95rem; border-radius: 999px; font-weight: 800; font-size: .88rem; }
+    .btn:hover { border-color: var(--gold-500); }
+    .chips { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+    .chip { padding: 16px 18px; }
+    .chip b { display: block; color: var(--garnet-950); }
+    .chip span { color: var(--muted); font-size: .88rem; }
+    .letter { padding: clamp(24px, 4vw, 38px); border-left: 6px solid var(--gold-500); background: linear-gradient(135deg, var(--gold-100), var(--snow)); }
+    .letter h3 { margin-top: 0; font-size: 1.5rem; }
+    .letter p { max-width: 68ch; }
+    .letter .firma { font-family: var(--serif); font-size: 1.15rem; color: var(--garnet-800); margin-top: 14px; }
+    @media (max-width: 940px) {
+      .quick, .tiers, .rules, .semaforo, .chips { grid-template-columns: 1fr; }
+      .quick { margin-top: -22px; }
+    }
+    @media (max-width: 720px) {
+      .cal button, .cal i { min-height: 52px; }
+      .cal button small { display: none; }
+      .tablist { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
+      .tablist button { white-space: nowrap; }
+    }
+    @media print {
+      .tablist, .cal-actions, .quick { display: none !important; }
+      .tabpanel[hidden] { display: block !important; margin-bottom: 12px; }
+      details.simple > *:not(summary) { display: block; }
+    }
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand"><span class="brand-mark">9</span><span>Ely · Mes 9</span></div>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#reajuste">Cómo vas</a>
+        <a href="#menu">Tu menú</a>
+        <a href="#fiestas">Fiestas</a>
+        <a href="#ejercicio">Ejercicio</a>
+        <a href="#calendario">Mi calendario</a>
+        <a href="#historial">Historial</a>
+        <a href="#visual">Fotos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" style="padding-top:0">
+      <div class="lights" aria-hidden="true"><svg viewBox="0 0 1000 66" preserveAspectRatio="none"><path d="M0,6 Q83.3,58 166.7,6 Q250.0,58 333.3,6 Q416.7,58 500.0,6 Q583.3,58 666.7,6 Q750.0,58 833.3,6 Q916.7,58 1000.0,6 "/></svg><i class="bulb" style="left:3.33%;top:22.6px;--c:#ff6b81;--d:0.00s"></i><i class="bulb" style="left:6.67%;top:31.0px;--c:#ffd36b;--d:3.23s"></i><i class="bulb" style="left:10.00%;top:31.0px;--c:#58d6a2;--d:2.86s"></i><i class="bulb" style="left:13.33%;top:22.6px;--c:#fff1c9;--d:2.49s"></i><i class="bulb" style="left:20.00%;top:22.6px;--c:#ff6b81;--d:2.12s"></i><i class="bulb" style="left:23.33%;top:31.0px;--c:#ffd36b;--d:1.75s"></i><i class="bulb" style="left:26.67%;top:31.0px;--c:#58d6a2;--d:1.38s"></i><i class="bulb" style="left:30.00%;top:22.6px;--c:#fff1c9;--d:1.01s"></i><i class="bulb" style="left:36.67%;top:22.6px;--c:#ff6b81;--d:0.64s"></i><i class="bulb" style="left:40.00%;top:31.0px;--c:#ffd36b;--d:0.27s"></i><i class="bulb" style="left:43.33%;top:31.0px;--c:#58d6a2;--d:3.50s"></i><i class="bulb" style="left:46.67%;top:22.6px;--c:#fff1c9;--d:3.13s"></i><i class="bulb" style="left:53.33%;top:22.6px;--c:#ff6b81;--d:2.76s"></i><i class="bulb" style="left:56.67%;top:31.0px;--c:#ffd36b;--d:2.39s"></i><i class="bulb" style="left:60.00%;top:31.0px;--c:#58d6a2;--d:2.02s"></i><i class="bulb" style="left:63.33%;top:22.6px;--c:#fff1c9;--d:1.65s"></i><i class="bulb" style="left:70.00%;top:22.6px;--c:#ff6b81;--d:1.28s"></i><i class="bulb" style="left:73.33%;top:31.0px;--c:#ffd36b;--d:0.91s"></i><i class="bulb" style="left:76.67%;top:31.0px;--c:#58d6a2;--d:0.54s"></i><i class="bulb" style="left:80.00%;top:22.6px;--c:#fff1c9;--d:0.17s"></i><i class="bulb" style="left:86.67%;top:22.6px;--c:#ff6b81;--d:3.40s"></i><i class="bulb" style="left:90.00%;top:31.0px;--c:#ffd36b;--d:3.03s"></i><i class="bulb" style="left:93.33%;top:31.0px;--c:#58d6a2;--d:2.66s"></i><i class="bulb" style="left:96.67%;top:22.6px;--c:#fff1c9;--d:2.29s"></i></div>
+      <div class="snow" aria-hidden="true"><i style="--x:46.3%;--s:4px;--t:12.4s;--w:-3.4s;--dx:46px"></i><i style="--x:0.6%;--s:6px;--t:14.2s;--w:-10.9s;--dx:2px"></i><i style="--x:55.4%;--s:6px;--t:16.3s;--w:-13.1s;--dx:-19px"></i><i style="--x:70.3%;--s:5px;--t:18.6s;--w:-7.6s;--dx:-19px"></i><i style="--x:23.8%;--s:3px;--t:11.2s;--w:-15.7s;--dx:35px"></i><i style="--x:6.3%;--s:5px;--t:17.1s;--w:-16.0s;--dx:-3px"></i><i style="--x:20.5%;--s:4px;--t:16.5s;--w:-7.6s;--dx:-29px"></i><i style="--x:77.3%;--s:4px;--t:13.6s;--w:-6.1s;--dx:-35px"></i><i style="--x:19.9%;--s:3px;--t:17.9s;--w:-1.0s;--dx:8px"></i><i style="--x:84.6%;--s:4px;--t:10.2s;--w:-7.6s;--dx:-26px"></i><i style="--x:96.4%;--s:3px;--t:11.1s;--w:-10.4s;--dx:-15px"></i><i style="--x:33.0%;--s:3px;--t:11.2s;--w:-16.5s;--dx:24px"></i><i style="--x:8.5%;--s:5px;--t:14.8s;--w:-3.6s;--dx:-32px"></i><i style="--x:39.8%;--s:3px;--t:16.3s;--w:-2.6s;--dx:37px"></i><i style="--x:72.0%;--s:3px;--t:10.5s;--w:-10.0s;--dx:37px"></i><i style="--x:85.2%;--s:4px;--t:16.6s;--w:-10.4s;--dx:-36px"></i><i style="--x:12.1%;--s:5px;--t:18.6s;--w:-4.3s;--dx:38px"></i><i style="--x:50.5%;--s:4px;--t:17.6s;--w:-9.4s;--dx:32px"></i><i style="--x:77.5%;--s:3px;--t:17.8s;--w:-2.0s;--dx:34px"></i><i style="--x:36.6%;--s:4px;--t:13.6s;--w:-17.7s;--dx:33px"></i><i style="--x:74.6%;--s:5px;--t:17.2s;--w:-5.9s;--dx:15px"></i><i style="--x:11.2%;--s:4px;--t:14.0s;--w:-5.8s;--dx:-29px"></i><i style="--x:30.7%;--s:4px;--t:10.9s;--w:-14.1s;--dx:-37px"></i><i style="--x:38.1%;--s:6px;--t:17.3s;--w:-9.0s;--dx:50px"></i></div>
+      <div class="shell hero-grid">
+        <div>
+          <p class="eyebrow">Del 10 de diciembre de 2026 al 10 de enero de 2027</p>
+          <h1>Ely, vamos a pasar diciembre sin perder tu avance.</h1>
+          <p class="hero-copy">Empiezas este mes en 77.30 kg, 0.70 kg menos que al iniciar el mes 8. Muy bien. Este mes no te voy a pedir que comas menos: te voy a pedir que te muevas un poco más y que llegues preparada a Nochebuena, Año Nuevo y Reyes.</p>
+          <div class="pill-row" aria-label="Lo que seguimos cuidando">
+            <span class="pill gold">Con plan para las fiestas</span>
+            <span class="pill">Sin gluten</span>
+            <span class="pill">Sin frijol ni cacahuate</span>
+            <span class="pill">Sin calabaza</span>
+            <span class="pill">Sin pan ni tortilla</span>
+            <span class="pill">Sin ajo, cebolla ni embutidos</span>
+          </div>
+          <p class="phase-now" id="fase-hoy" role="status"></p>
+        </div>
+        <aside class="weight-card" aria-label="Tu peso al inicio del mes 9">
+          <div>
+            <small>Tu peso al inicio del mes</small>
+            <p class="weight">77.30 <span>kg</span></p>
+          </div>
+          <div class="delta">
+            <strong>−0.70 kg durante el mes 8</strong>
+            <p>Buen dato. Un solo pesaje no cuenta toda la historia, así que vamos a mirar promedios y no un día suelto.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="shell quick" aria-label="Tu mes en tres ideas">
+      <a href="#menu"><span class="ico" aria-hidden="true">🍽️</span><strong>Comes con orden</strong><span class="t">Unas 1,460 kcal al día, con proteína en cada comida. No te bajo más la comida.</span><span class="go">Ver mi menú</span></a>
+      <a href="#ejercicio"><span class="ico" aria-hidden="true">💪</span><strong>Te mueves más</strong><span class="t">3 sesiones de fuerza en casa y 15 minutos de caminata después de comer.</span><span class="go">Ver mi rutina</span></a>
+      <a href="#fiestas"><span class="ico" aria-hidden="true">🎄</span><strong>Tienes plan para las fiestas</strong><span class="t">Qué elegir, qué cuidar y qué evitar en Nochebuena, Navidad, Año Nuevo y Reyes.</span><span class="go">Ver mi plan</span></a>
+    </div>
+
+    <section id="reajuste">
+      <div class="shell">
+        <div class="section-head">
+          <div><span class="section-number">1 · Cómo vas</span><h2>Un buen cierre y un mes con muchas fiestas</h2></div>
+          <p class="section-intro">Bajar de 78.00 a 77.30 kg es una buena señal. Pero desde marzo tu peso se ha movido entre 77.25 y 77.75 kg, así que este mes la meta es sostener tu avance y, si se puede, salir de ese rango.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card card-pad">
+            <h3>Lo que veo en tu peso</h3>
+            <p>Esos 0.70 kg pueden ser un poco de líquido que ya no retienes y un poco de grasa. Con un solo pesaje no puedo separarlos, por eso vamos a trabajar con promedios.</p>
+            <div class="notice green">
+              <h3>Tu meta principal</h3>
+              <p>Pasar las fiestas sin perder tu rutina: que tu promedio semanal no suba, cumplir al menos 6 de cada 7 días y volver a tu plan en la siguiente comida después de cada fiesta.</p>
+            </div>
+          </article>
+          <article class="card card-pad">
+            <h3>Qué cambia este mes</h3>
+            <ul class="checklist">
+              <li><span>Tu comida se queda en unas 1,460 kcal. Cambio solo una cosa, tu actividad, como quedamos en el mes 8.</span></li>
+              <li><span>Tienes proteína en las tres comidas para cuidar tu músculo mientras te mueves más.</span></li>
+              <li><span>Te armé un plan para cada fiesta, para que no tengas que decidir todo ahí, con hambre.</span></li>
+              <li><span>Rutina nueva de fuerza, caminata después de comer y una meta de pasos.</span></li>
+              <li><span>Dormir y bajar el estrés entran al plan, porque diciembre suele cargarte ambos.</span></li>
+            </ul>
+          </article>
+        </div>
+        <h3 style="margin:28px 0 0">Tu meta al 10 de enero</h3>
+        <div class="tiers">
+          <article class="card tier"><b>Mínima</b><strong>Sin pasar de 77.8 kg</strong><p>Que tu promedio, después de las fiestas, no supere esta cifra.</p></article>
+          <article class="card tier"><b>Buena</b><strong>77.3 kg o menos</strong><p>Mantener el peso con el que empiezas el mes.</p></article>
+          <article class="card tier"><b>Ambiciosa</b><strong>76.8 a 77.0 kg</strong><p>Solo si te sientes bien y te recuperas bien de los entrenamientos.</p></article>
+        </div>
+        <p class="section-intro" style="margin-top:14px;max-width:none">Cualquiera de las tres es un buen resultado para un mes con tantas comidas especiales.</p>
+      </div>
+    </section>
+
+    <section id="macros">
+      <div class="shell">
+        <div class="section-head">
+          <div><span class="section-number">2 · Tus números</span><h2>Lo que comes en un día normal</h2></div>
+          <p class="section-intro">No te bajé más la comida. En diciembre eso se paga con hambre y antojos, y con tu tiroides conviene no restringir de más. El cambio está en la proteína, en cómo repartimos tu día y en que te muevas más.</p>
+        </div>
+        <div class="macro-grid" aria-label="Tus objetivos diarios">
+          <div class="macro"><small>Energía</small><strong>≈ 1,460 kcal</strong><span class="cap">Tu comida promedio de cada día.</span></div>
+          <div class="macro"><small>Proteína</small><strong>122–141 g</strong><span class="cap">Te mantiene llena y cuida tu músculo.</span></div>
+          <div class="macro"><small>Carbohidratos</small><strong>129–148 g</strong><span class="cap">Tu energía: arroz, papa, camote y fruta.</span></div>
+          <div class="macro"><small>Grasas</small><strong>38–46 g</strong><span class="cap">Aguacate, aceite de oliva y nueces.</span></div>
+          <div class="macro"><small>Fibra</small><strong>24–30 g</strong><span class="cap">Verduras y fruta, para tu digestión.</span></div>
+        </div>
+        <details class="card simple">
+          <summary>¿Cómo calculé esto?</summary>
+          <div class="body">Con tu peso de 77.30 kg, tu estatura, tu edad y la fórmula Mifflin–St Jeor, tu cuerpo gasta unas 1,450 kcal en reposo y unas 1,740 kcal con una vida poco activa. Tu plan queda entre 1,450–1,480 kcal por día, unas 280 kcal por debajo de ese gasto, y todavía sin contar el ejercicio nuevo. Tu proteína equivale a 1.6–1.8 g por kilo de peso. Son cifras aproximadas: cambian con la marca, el corte de carne y la forma de cocinar.</div>
+        </details>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="shell">
+        <div class="section-head">
+          <div><span class="section-number">3 · Tu menú</span><h2>Siete días, tres comidas</h2></div>
+          <p class="section-intro">Dejé tus horarios: desayuno a las 8:00, comida de 14:00 a 15:00 y cena de 19:00 a 19:30. Toca un día para ver qué te toca. Son platillos de casa, sin cosas raras.</p>
+        </div>
+        <div class="meal-note">
+          <span>Carne, arroz, papa, camote y verduras: peso ya cocido</span>
+          <span>Avena: peso en seco</span>
+          <span>Avena y productos empacados: certificados sin gluten</span>
+          <span>Cocina sin ajo ni cebolla</span>
+          <span>Mide siempre el aceite</span>
+        </div>
+        <div class="tabs" data-tabs><div class="tablist" role="tablist" aria-label="Días del menú"><button type="button" role="tab" id="t-menu-0" aria-controls="p-menu-0" aria-selected="true" tabindex="0">Día 1</button><button type="button" role="tab" id="t-menu-1" aria-controls="p-menu-1" aria-selected="false" tabindex="-1">Día 2</button><button type="button" role="tab" id="t-menu-2" aria-controls="p-menu-2" aria-selected="false" tabindex="-1">Día 3</button><button type="button" role="tab" id="t-menu-3" aria-controls="p-menu-3" aria-selected="false" tabindex="-1">Día 4</button><button type="button" role="tab" id="t-menu-4" aria-controls="p-menu-4" aria-selected="false" tabindex="-1">Día 5</button><button type="button" role="tab" id="t-menu-5" aria-controls="p-menu-5" aria-selected="false" tabindex="-1">Día 6</button><button type="button" role="tab" id="t-menu-6" aria-controls="p-menu-6" aria-selected="false" tabindex="-1">Día 7</button></div><div class="card tabpanel" role="tabpanel" id="p-menu-0" aria-labelledby="t-menu-0"><div class="panel-head"><div><strong>Día 1</strong><span class="s">Para arrancar con energía</span></div><span class="day-total">1,455 kcal · P 140 · C 144 · G 38 · Fibra 29</span></div><div class="meals"><article class="meal"><span class="meal-time">08:00 · Desayuno</span><h3>Yogur con avena y mandarina</h3><ul><li>Yogur griego natural 0%: 250 g</li><li>Avena certificada sin gluten (peso seco): 35 g</li><li>Mandarina: 120 g</li><li>Nuez: 10 g</li></ul><p class="meal-macros">≈ 415 kcal · 34 g proteína</p></article><article class="meal"><span class="meal-time">14:00–15:00 · Comida</span><h3>Pollo al limón con arroz</h3><ul><li>Pechuga de pollo (cocida): 150 g</li><li>Arroz (cocido): 90 g</li><li>Chayote, zanahoria y espinaca al vapor: 250 g</li><li>Aguacate: 40 g</li><li>Aceite de oliva: 5 g</li></ul><p class="meal-macros">≈ 540 kcal · 53 g proteína</p></article><article class="meal"><span class="meal-time">19:00–19:30 · Cena</span><h3>Pescado a la plancha con camote</h3><ul><li>Pescado blanco (cocido): 170 g</li><li>Camote cocido: 130 g</li><li>Acelga y zanahoria al vapor: 200 g</li><li>Aceite de oliva: 5 g</li><li>Guayaba: 100 g</li></ul><p class="meal-macros">≈ 500 kcal · 52 g proteína</p></article></div><div class="day-foot">Come despacio y fíjate cómo te sientes dos horas después de cada comida.</div></div><div class="card tabpanel" role="tabpanel" id="p-menu-1" aria-labelledby="t-menu-1"><div class="panel-head"><div><strong>Día 2</strong><span class="s">Comida casera de siempre</span></div><span class="day-total">1,455 kcal · P 137 · C 129 · G 44 · Fibra 30</span></div><div class="meals"><article class="meal"><span class="meal-time">08:00 · Desayuno</span><h3>Huevos con jitomate y nopales</h3><ul><li>Huevo: 2 piezas</li><li>Claras: 180 g</li><li>Queso panela: 30 g</li><li>Nopales y jitomate: 150 g</li><li>Papa cocida: 100 g</li><li>Fresas: 100 g</li></ul><p class="meal-macros">≈ 475 kcal · 43 g proteína</p></article><article class="meal"><span class="meal-time">14:00–15:00 · Comida</span><h3>Albóndigas de res (sin pan) con camote</h3><ul><li>Res magra (cocida): 150 g</li><li>Camote cocido: 150 g</li><li>Chayote y zanahoria al vapor: 250 g</li><li>Aguacate: 20 g</li><li>Aceite de oliva: 5 g</li><li>Sazona con orégano, perejil y comino</li></ul><p class="meal-macros">≈ 570 kcal · 49 g proteína</p></article><article class="meal"><span class="meal-time">19:00–19:30 · Cena</span><h3>Atún con arroz y ensalada</h3><ul><li>Atún en agua (drenado): 150 g</li><li>Arroz (cocido): 80 g</li><li>Pepino, espinaca y jitomate: 200 g</li><li>Jícama: 80 g</li><li>Aguacate: 30 g</li></ul><p class="meal-macros">≈ 410 kcal · 45 g proteína</p></article></div></div><div class="card tabpanel" role="tabpanel" id="p-menu-2" aria-labelledby="t-menu-2"><div class="panel-head"><div><strong>Día 3</strong><span class="s">Sabor casero y fácil de preparar</span></div><span class="day-total">1,470 kcal · P 137 · C 148 · G 41 · Fibra 28</span></div><div class="meals"><article class="meal"><span class="meal-time">08:00 · Desayuno</span><h3>Avena con yogur, plátano y cacao</h3><ul><li>Yogur griego natural 0%: 220 g</li><li>Avena certificada sin gluten (peso seco): 35 g</li><li>Plátano: 70 g</li><li>Almendras: 10 g</li><li>Cacao natural sin azúcar: 5 g</li></ul><p class="meal-macros">≈ 400 kcal · 32 g proteína</p></article><article class="meal"><span class="meal-time">14:00–15:00 · Comida</span><h3>Pollo en salsa verde con arroz</h3><ul><li>Pechuga de pollo (cocida): 150 g</li><li>Arroz (cocido): 90 g</li><li>Chayote, pimiento y espinaca al vapor: 250 g</li><li>Aguacate: 40 g</li><li>Aceite de oliva: 5 g</li><li>Salsa verde con tomate verde, chile y cilantro (sin ajo ni cebolla)</li></ul><p class="meal-macros">≈ 540 kcal · 53 g proteína</p></article><article class="meal"><span class="meal-time">19:00–19:30 · Cena</span><h3>Pescado al horno con papa y ensalada</h3><ul><li>Pescado blanco (cocido): 170 g</li><li>Papa cocida: 150 g</li><li>Pepino, espinaca y jitomate: 200 g</li><li>Aguacate: 30 g</li><li>Aceite de oliva: 5 g</li><li>Naranja: 80 g</li></ul><p class="meal-macros">≈ 530 kcal · 51 g proteína</p></article></div></div><div class="card tabpanel" role="tabpanel" id="p-menu-3" aria-labelledby="t-menu-3"><div class="panel-head"><div><strong>Día 4</strong><span class="s">Día de trabajo, fácil de llevar</span></div><span class="day-total">1,450 kcal · P 122 · C 141 · G 46 · Fibra 24</span></div><div class="meals"><article class="meal"><span class="meal-time">08:00 · Desayuno</span><h3>Yogur con manzana, avena y panela</h3><ul><li>Queso panela: 40 g</li><li>Yogur griego natural 0%: 150 g</li><li>Manzana: 120 g</li><li>Avena certificada sin gluten (peso seco): 30 g</li><li>Almendras: 8 g</li></ul><p class="meal-macros">≈ 420 kcal · 30 g proteína</p></article><article class="meal"><span class="meal-time">14:00–15:00 · Comida</span><h3>Pescado al cilantro con arroz</h3><ul><li>Pescado blanco (cocido): 170 g</li><li>Arroz (cocido): 90 g</li><li>Chayote, zanahoria y acelga al vapor: 250 g</li><li>Aguacate: 40 g</li><li>Aceite de oliva: 5 g</li></ul><p class="meal-macros">≈ 510 kcal · 51 g proteína</p></article><article class="meal"><span class="meal-time">19:00–19:30 · Cena</span><h3>Huevos con papa y espinaca</h3><ul><li>Huevo: 2 piezas</li><li>Claras: 200 g</li><li>Papa cocida: 150 g</li><li>Espinaca y jitomate: 200 g</li><li>Aceite de oliva: 5 g</li><li>Papaya: 100 g</li></ul><p class="meal-macros">≈ 520 kcal · 41 g proteína</p></article></div></div><div class="card tabpanel" role="tabpanel" id="p-menu-4" aria-labelledby="t-menu-4"><div class="panel-head"><div><strong>Día 5</strong><span class="s">Día de fuerza</span></div><span class="day-total">1,465 kcal · P 141 · C 131 · G 42 · Fibra 27</span></div><div class="meals"><article class="meal"><span class="meal-time">08:00 · Desayuno</span><h3>Hotcakes de avena con fresas</h3><ul><li>Avena certificada sin gluten (peso seco): 40 g</li><li>Huevo: 1 pieza</li><li>Claras: 150 g</li><li>Yogur griego natural 0%: 100 g</li><li>Fresas: 100 g</li><li>Almendras: 8 g</li></ul><p class="meal-macros">≈ 440 kcal · 42 g proteína</p></article><article class="meal"><span class="meal-time">14:00–15:00 · Comida</span><h3>Bistec de res con arroz y verduras</h3><ul><li>Res magra (cocida): 140 g</li><li>Arroz (cocido): 80 g</li><li>Pimiento, chayote y zanahoria (sin cebolla): 250 g</li><li>Aguacate: 40 g</li><li>Aceite de oliva: 5 g</li></ul><p class="meal-macros">≈ 555 kcal · 46 g proteína</p></article><article class="meal"><span class="meal-time">19:00–19:30 · Cena</span><h3>Pollo con camote y espinaca</h3><ul><li>Pechuga de pollo (cocida): 150 g</li><li>Camote cocido: 130 g</li><li>Espinaca y zanahoria al vapor: 250 g</li><li>Naranja: 80 g</li></ul><p class="meal-macros">≈ 470 kcal · 53 g proteína</p></article></div></div><div class="card tabpanel" role="tabpanel" id="p-menu-5" aria-labelledby="t-menu-5"><div class="panel-head"><div><strong>Día 6</strong><span class="s">Fin de semana con orden</span></div><span class="day-total">1,475 kcal · P 141 · C 142 · G 40 · Fibra 28</span></div><div class="meals"><article class="meal"><span class="meal-time">08:00 · Desayuno</span><h3>Yogur con pera y almendras</h3><ul><li>Yogur griego natural 0%: 250 g</li><li>Avena certificada sin gluten (peso seco): 35 g</li><li>Pera: 140 g</li><li>Almendras: 10 g</li></ul><p class="meal-macros">≈ 420 kcal · 34 g proteína</p></article><article class="meal"><span class="meal-time">14:00–15:00 · Comida</span><h3>Pollo a la plancha con papa y verduras</h3><ul><li>Pechuga de pollo (cocida): 150 g</li><li>Queso panela: 30 g</li><li>Pimiento y chayote: 250 g</li><li>Papa cocida: 120 g</li><li>Aguacate: 40 g</li><li>Aceite de oliva: 5 g</li></ul><p class="meal-macros">≈ 605 kcal · 59 g proteína</p></article><article class="meal"><span class="meal-time">19:00–19:30 · Cena</span><h3>Atún con chayote y arroz</h3><ul><li>Atún en agua (drenado): 150 g</li><li>Chayote cocido: 200 g</li><li>Arroz (cocido): 60 g</li><li>Queso panela: 15 g</li><li>Aguacate: 30 g</li><li>Ponche de frutas sin azúcar añadida (sin piloncillo): 200 ml</li></ul><p class="meal-macros">≈ 450 kcal · 47 g proteína</p></article></div></div><div class="card tabpanel" role="tabpanel" id="p-menu-6" aria-labelledby="t-menu-6"><div class="panel-head"><div><strong>Día 7</strong><span class="s">Cierre ligero, con proteína</span></div><span class="day-total">1,480 kcal · P 134 · C 138 · G 44 · Fibra 26</span></div><div class="meals"><article class="meal"><span class="meal-time">08:00 · Desayuno</span><h3>Huevos con papa y papaya</h3><ul><li>Huevo: 2 piezas</li><li>Claras: 180 g</li><li>Papa cocida: 100 g</li><li>Espinaca y jitomate: 150 g</li><li>Papaya: 150 g</li></ul><p class="meal-macros">≈ 430 kcal · 37 g proteína</p></article><article class="meal"><span class="meal-time">14:00–15:00 · Comida</span><h3>Lomo de cerdo con arroz</h3><ul><li>Lomo de cerdo (cocido): 150 g</li><li>Arroz (cocido): 90 g</li><li>Chayote, zanahoria y acelga al vapor: 250 g</li><li>Aguacate: 40 g</li><li>Aceite de oliva: 5 g</li></ul><p class="meal-macros">≈ 555 kcal · 47 g proteína</p></article><article class="meal"><span class="meal-time">19:00–19:30 · Cena</span><h3>Pollo con papa y verduras</h3><ul><li>Pechuga de pollo (cocida): 140 g</li><li>Papa cocida: 130 g</li><li>Chayote y espinaca al vapor: 250 g</li><li>Aceite de oliva: 5 g</li><li>Naranja: 80 g</li></ul><p class="meal-macros">≈ 495 kcal · 50 g proteína</p></article></div></div></div>
+        <div class="grid-2 stack">
+          <div class="notice amber"><h3>Si te da mucha hambre</h3><p>No agregues cosas al azar. Anótame la hora, qué tan fuerte fue de 0 a 10 y qué comiste antes. Si pasa tres días seguidos, lo ajustamos juntos.</p></div>
+          <div class="notice green"><h3>Tus verduras</h3><p>Antes de las fiestas, 225 a 250 g por comida. En las fiestas, que ocupen la mitad de tu plato. Si una verdura te da gases, baja la porción a 150–180 g y quita solo esa; no dejes todo el grupo. Sazona con limón, pimienta, orégano, comino, cilantro, perejil, canela o jengibre.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fiestas">
+      <div class="shell">
+        <div class="section-head">
+          <div><span class="section-number">4 · Plan de fiestas</span><h2>Disfruta, pero con intención</h2></div>
+          <p class="section-intro">Una cena no arruina tu mes. Lo que cambia tu peso es lo que haces entre una fiesta y otra. Por eso te dejo un plan para cada fecha: así no decides todo en el momento, con hambre y con gente alrededor.</p>
+        </div>
+
+        <div class="phases">
+          <article class="card phase"><span class="when">10 al 23 de diciembre</span><strong>Base</strong><p>Practica tu plato, mide tus porciones, haz tus 3 sesiones y camina 15 minutos después de comer. Llega a Nochebuena con rutina.</p></article>
+          <article class="card phase"><span class="when">24 de diciembre al 1 de enero</span><strong>Fiestas</strong><p>Desayuno y comida siempre como tu plan. En la cena armas tu plato y caminas después. De ejercicio, lo mínimo.</p></article>
+          <article class="card phase"><span class="when">2 al 10 de enero</span><strong>Reinicio</strong><p>Reyes sin gluten, vuelves a tu menú en la siguiente comida, te pesas con promedios y nos tomamos nuevas fotos.</p></article>
+        </div>
+
+        <h3 style="margin:30px 0 12px">Tus 6 reglas para cada fiesta</h3>
+        <div class="rules">
+          <article class="card rule"><span class="ico" aria-hidden="true">🍽️</span><b>No llegues con hambre</b><span class="t">Desayuna y come lo de tu plan antes de salir. Saltarte comidas para “guardar” solo te hace comer más.</span></article>
+          <article class="card rule"><span class="ico" aria-hidden="true">🥗</span><b>Arma tu plato</b><span class="t">Mitad verduras o ensalada, un cuarto de proteína y un cuarto de camote, papa o arroz.</span></article>
+          <article class="card rule"><span class="ico" aria-hidden="true">🍗</span><b>Proteína primero</b><span class="t">Empieza por la carne, luego la verdura y al final el almidón. Te llenas con menos.</span></article>
+          <article class="card rule"><span class="ico" aria-hidden="true">☝️</span><b>Un solo plato</b><span class="t">Sin repetir. Espera de 15 a 20 minutos antes de decidir si quieres más.</span></article>
+          <article class="card rule"><span class="ico" aria-hidden="true">🚶‍♀️</span><b>Camina 15 minutos</b><span class="t">Después de cenar o de la sobremesa, aunque sea con tu familia.</span></article>
+          <article class="card rule"><span class="ico" aria-hidden="true">🎁</span><b>Lleva algo tuyo</b><span class="t">Una ensalada, una proteína o un postre sin gluten, si vas a casa de alguien más.</span></article>
+        </div>
+
+        <h3 style="margin:30px 0 12px">¿Qué como en la fiesta?</h3>
+        <div class="semaforo">
+          <article class="card sem ok">
+            <h3>🟢 Sí, sin culpa</h3><p class="sub">Tu base para el plato.</p>
+            <ul>
+              <li>Lomo de cerdo o pollo al horno<small>Sin relleno de pan y sin salsas espesadas con harina.</small></li>
+              <li>Pescado al horno o a la plancha</li>
+              <li>Ensaladas y verduras al vapor o al horno</li>
+              <li>Puré de camote o papa horneada<small>Una porción del tamaño de tu puño, sin crema.</small></li>
+              <li>Ensalada de manzana<small>Hasta 150 g, con yogur en lugar de crema o mayonesa.</small></li>
+              <li>Fruta de temporada<small>Mandarina, guayaba, jícama y uvas.</small></li>
+              <li>Ponche sin azúcar añadida<small>Una taza (240 ml).</small></li>
+            </ul>
+          </article>
+          <article class="card sem care">
+            <h3>🟡 Con cuidado</h3><p class="sub">Pregunta antes de servirte.</p>
+            <ul>
+              <li>Tamales<small>La masa de maíz no tiene gluten, pero el relleno puede llevar frijol, ajo, cebolla o harina. Si lo confirmas, una pieza chica reemplaza tu arroz o camote.</small></li>
+              <li>Pozole<small>Un plato mediano, más carne y verdura que maíz, sin tostadas ni chicharrón.</small></li>
+              <li>Bacalao<small>Tiene mucha proteína, pero suele llevar ajo, cebolla y mucho aceite. Pide pescado con poca salsa.</small></li>
+              <li>Salsas y caldos espesos<small>Pregunta si llevan harina.</small></li>
+            </ul>
+          </article>
+          <article class="card sem no">
+            <h3>🔴 Mejor evita</h3><p class="sub">Por gluten o por tus restricciones.</p>
+            <ul>
+              <li>Rosca de Reyes, pan dulce, buñuelos, galletas y pasteles<small>Tienen trigo. Solo si están certificados sin gluten y en porción pequeña.</small></li>
+              <li>Mole, pipián y romeritos con mole<small>Suelen llevar cacahuate, pan o tortilla.</small></li>
+              <li>Relleno con pan, pastas y canapés</li>
+              <li>Cerveza y bebidas malteadas<small>Llevan gluten.</small></li>
+              <li>Charolas de embutidos y botanas con cacahuate o lentejas</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="grid-2 stack">
+          <article class="card card-pad">
+            <h3>Lo que tomas</h3>
+            <p>Tu bebida base es agua simple o mineral con limón. El ponche sin piloncillo ni azúcar añadida cabe en una taza; la fruta cuenta como parte de tu plato.</p>
+            <p>Si quieres brindar, que sea una sola bebida, con comida y solo en las fechas especiales: vino, sidra o tequila 100% agave. Revisa la etiqueta, porque la cerveza sí lleva gluten. Además, el alcohol te quita sueño y te da más hambre al día siguiente.</p>
+          </article>
+          <article class="card card-pad">
+            <h3>Cuida el gluten en casa ajena</h3>
+            <p>Avísale a quien te invita que no toleras el gluten. Pregunta si espesaron con harina o si usaron una freidora o utensilio compartido. El contacto cruzado importa tanto como el ingrediente.</p>
+          </article>
+        </div>
+
+        <h3 style="margin:30px 0 8px">Tus días de fiesta, paso a paso</h3>
+        <p class="section-intro" style="max-width:none;margin-bottom:14px">Desayuno y comida siguen tu plan. Los extras son opcionales y, sumados en todo el mes, dan unas 610 kcal más que tus días normales: no cambian tu tendencia. Lo que sí la cambia es perder tu orden varios días seguidos.</p>
+        <div class="tabs" data-tabs><div class="tablist" role="tablist" aria-label="Días de fiesta"><button type="button" role="tab" id="t-fest-0" aria-controls="p-fest-0" aria-selected="true" tabindex="0">🎄 24 dic</button><button type="button" role="tab" id="t-fest-1" aria-controls="p-fest-1" aria-selected="false" tabindex="-1">⭐ 25 dic</button><button type="button" role="tab" id="t-fest-2" aria-controls="p-fest-2" aria-selected="false" tabindex="-1">🎆 31 dic y 1 ene</button><button type="button" role="tab" id="t-fest-3" aria-controls="p-fest-3" aria-selected="false" tabindex="-1">👑 6 ene</button></div><div class="card tabpanel" role="tabpanel" id="p-fest-0" aria-labelledby="t-fest-0"><div class="panel-head"><div><strong>Nochebuena</strong><span class="s">Jueves · cena grande, día con orden</span></div><span class="day-total">Plan ≈ 1,495 kcal + extras ≈ 250 kcal</span></div><div class="meals"><article class="meal"><span class="meal-time">08:00 · Desayuno</span><h3>Tu desayuno de siempre</h3><ul><li>Yogur griego natural 0%: 250 g</li><li>Avena certificada sin gluten (peso seco): 35 g</li><li>Mandarina: 120 g</li><li>Nuez: 10 g</li></ul><p class="meal-macros">≈ 415 kcal · 34 g proteína</p></article><article class="meal"><span class="meal-time">14:00–15:00 · Comida</span><h3>Comida ligera con proteína</h3><ul><li>Pechuga de pollo (cocida): 140 g</li><li>Papa cocida: 100 g</li><li>Ensalada y verduras al vapor: 250 g</li><li>Aceite de oliva: 5 g</li></ul><p class="meal-macros">≈ 430 kcal · 49 g proteína</p></article><article class="meal"><span class="meal-time">21:00 · Cena</span><h3>Cena de Nochebuena: lomo al horno</h3><ul><li>Lomo de cerdo (cocido): 160 g</li><li>Puré de camote: 130 g</li><li>Verduras al vapor o ensalada verde: 200 g</li><li>Ensalada de manzana: manzana: 60 g</li><li>Ensalada de manzana: jícama: 60 g</li><li>Ensalada de manzana: aderezo de yogur: 40 g</li><li>Nuez: 8 g</li><li>Ponche de frutas sin azúcar añadida (sin piloncillo): 240 ml</li></ul><p class="meal-macros">≈ 650 kcal · 55 g proteína</p></article></div><div class="day-foot"><b>Extras que puedes sumar (opcionales):</b><ul><li>Un postre pequeño sin gluten, o fruta con yogur · ≈ 150 kcal</li><li>1 copa de vino tinto (120 ml), si quieres · ≈ 100 kcal</li></ul></div></div><div class="card tabpanel" role="tabpanel" id="p-fest-1" aria-labelledby="t-fest-1"><div class="panel-head"><div><strong>Navidad</strong><span class="s">Viernes · recalentado y sobremesa</span></div><span class="day-total">Plan ≈ 1,350 kcal + extras ≈ 210 kcal</span></div><div class="meals"><article class="meal"><span class="meal-time">09:00 · Desayuno</span><h3>Huevos con papa y papaya</h3><ul><li>Huevo: 2 piezas</li><li>Claras: 150 g</li><li>Papa cocida: 100 g</li><li>Espinaca y jitomate: 150 g</li><li>Papaya: 150 g</li></ul><p class="meal-macros">≈ 415 kcal · 34 g proteína</p></article><article class="meal"><span class="meal-time">15:00 · Comida</span><h3>Recalentado, pero en plato ordenado</h3><ul><li>Lomo de cerdo (cocido): 150 g</li><li>Arroz (cocido): 70 g</li><li>Verduras al vapor y ensalada: 250 g</li><li>Aguacate: 40 g</li><li>Aceite de oliva: 5 g</li></ul><p class="meal-macros">≈ 530 kcal · 47 g proteína</p></article><article class="meal"><span class="meal-time">20:00 · Cena</span><h3>Cena ligera</h3><ul><li>Yogur griego natural 0%: 250 g</li><li>Guayaba: 100 g</li><li>Mandarina: 100 g</li><li>Almendras: 10 g</li><li>Avena certificada sin gluten (peso seco): 20 g</li></ul><p class="meal-macros">≈ 405 kcal · 35 g proteína</p></article></div><div class="day-foot"><b>Extras que puedes sumar (opcionales):</b><ul><li>Una botana de fiesta, en porción pequeña (jícama con limón, queso panela) · ≈ 120 kcal</li><li>1 copa de sidra o 1 caballito de tequila 100% agave, si quieres · ≈ 90 kcal</li></ul></div></div><div class="card tabpanel" role="tabpanel" id="p-fest-2" aria-labelledby="t-fest-2"><div class="panel-head"><div><strong>Fin de año y Año Nuevo</strong><span class="s">Jueves y viernes · la cena más tarde del mes</span></div><span class="day-total">Plan ≈ 1,430 kcal + extras ≈ 145 kcal</span></div><div class="meals"><article class="meal"><span class="meal-time">08:00 · Desayuno</span><h3>Yogur con pera y avena</h3><ul><li>Yogur griego natural 0%: 250 g</li><li>Avena certificada sin gluten (peso seco): 35 g</li><li>Pera: 120 g</li><li>Almendras: 10 g</li></ul><p class="meal-macros">≈ 410 kcal · 34 g proteína</p></article><article class="meal"><span class="meal-time">14:00–15:00 · Comida</span><h3>Pescado con arroz y verduras</h3><ul><li>Pescado blanco (cocido): 170 g</li><li>Arroz (cocido): 80 g</li><li>Chayote, pimiento y espinaca: 250 g</li><li>Aguacate: 40 g</li><li>Aceite de oliva: 5 g</li></ul><p class="meal-macros">≈ 495 kcal · 51 g proteína</p></article><article class="meal"><span class="meal-time">22:00–23:30 · Cena</span><h3>Cena del brindis: lomo con camote</h3><ul><li>Lomo de cerdo (cocido): 150 g</li><li>Camote cocido: 130 g</li><li>Verduras al vapor: 200 g</li><li>Aceite de oliva: 5 g</li><li>Aguacate: 30 g</li></ul><p class="meal-macros">≈ 525 kcal · 46 g proteína</p></article></div><div class="day-foot"><b>Extras que puedes sumar (opcionales):</b><ul><li>12 uvas de la suerte (≈ 70 g) · ≈ 45 kcal</li><li>1 copa de vino o sidra para el brindis, si quieres · ≈ 100 kcal</li></ul></div></div><div class="card tabpanel" role="tabpanel" id="p-fest-3" aria-labelledby="t-fest-3"><div class="panel-head"><div><strong>Día de Reyes</strong><span class="s">Miércoles · la rosca lleva gluten, así que se evita</span></div><span class="day-total">Plan ≈ 1,350 kcal + extras ≈ 130 kcal</span></div><div class="meals"><article class="meal"><span class="meal-time">08:00 · Desayuno</span><h3>Yogur con avena y fresas</h3><ul><li>Yogur griego natural 0%: 250 g</li><li>Avena certificada sin gluten (peso seco): 35 g</li><li>Fresas: 120 g</li><li>Nuez: 10 g</li></ul><p class="meal-macros">≈ 385 kcal · 34 g proteína</p></article><article class="meal"><span class="meal-time">14:00–15:00 · Comida</span><h3>Pollo con arroz y verduras</h3><ul><li>Pechuga de pollo (cocida): 150 g</li><li>Arroz (cocido): 80 g</li><li>Verduras al vapor: 250 g</li><li>Aguacate: 40 g</li><li>Aceite de oliva: 5 g</li></ul><p class="meal-macros">≈ 525 kcal · 53 g proteína</p></article><article class="meal"><span class="meal-time">19:00–20:00 · Cena</span><h3>Huevos con papa y un chocolate caliente</h3><ul><li>Huevo: 2 piezas</li><li>Claras: 100 g</li><li>Papa cocida: 120 g</li><li>Espinaca y jitomate: 150 g</li><li>Chocolate caliente: leche descremada: 240 ml</li><li>Cacao natural sin azúcar: 8 g</li></ul><p class="meal-macros">≈ 440 kcal · 38 g proteína</p></article></div><div class="day-foot"><b>Extras que puedes sumar (opcionales):</b><ul><li>Si quieres rosca: 1 rebanada pequeña certificada sin gluten (≈ 40 g) · ≈ 130 kcal</li></ul></div></div></div>
+
+        <div class="grid-2 stack">
+          <div class="notice green"><h3>Después de la fiesta</h3><p>Tu siguiente comida es la de tu plan. No ayunes, no dobles el ejercicio y no hagas “detox”. Toma agua, camina 15 minutos y duerme bien; con eso basta.</p></div>
+          <div class="notice amber"><h3>Y la báscula</h3><p>Después de una cena grande tu peso puede subir de 1 a 2 kg por sal, líquidos y carbohidratos, sin que sea grasa. Espera de 48 a 72 horas para pesarte y compara siempre promedios.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ejercicio">
+      <div class="shell">
+        <div class="section-head">
+          <div><span class="section-number">5 · Ejercicio en casa</span><h2>Fuerza en casa, versión navideña</h2></div>
+          <p class="section-intro">Una rutina nueva con una silla, una mesa firme, dos botellas de agua y una mochila ligera. Trabaja piernas, espalda y glúteos para cuidar tu músculo. Esfuerzo medio: de 5 a 6 en una escala de 10.</p>
+        </div>
+        <div class="routine-layout">
+          <aside class="card routine-meta">
+            <h3>Sesión de 20 a 24 minutos</h3>
+            <p>Calienta 3 minutos con marcha suave, círculos de hombros y movimiento de cadera. Haz cada ejercicio con control, descansa entre uno y otro y termina con 2 minutos de respiración y estiramiento.</p>
+            <dl>
+              <div><dt>Cuántas veces</dt><dd>3 días por semana</dd></div>
+              <div><dt>Qué necesitas</dt><dd>Silla, mesa, botellas y mochila</dd></div>
+              <div><dt>Calentamiento</dt><dd>3 minutos</dd></div>
+              <div><dt>Al terminar</dt><dd>2 minutos</dd></div>
+            </dl>
+          </aside>
+          <div class="card exercise-list">
+            <div class="exercise"><span class="exercise-num">1</span><div><strong>Marcha con rodillas altas</strong><span>Sube las rodillas a una altura cómoda, con los brazos activos y sin saltar.</span></div><span class="exercise-reps">45 segundos</span></div>
+            <div class="exercise"><span class="exercise-num">2</span><div><strong>Sentadilla a la silla</strong><span>Siéntate y párate con control, empujando con los talones.</span></div><span class="exercise-reps">10–12 repeticiones</span><a class="exercise-link" href="https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/" target="_blank" rel="noopener">Ver cómo se hace</a></div>
+            <div class="exercise"><span class="exercise-num">3</span><div><strong>Remo con botellas</strong><span>Inclina el torso con la espalda recta y lleva los codos hacia atrás. Usa botellas llenas o la mochila.</span></div><span class="exercise-reps">10–12 repeticiones</span><a class="exercise-link" href="https://www.acefitness.org/resources/everyone/exercise-library/12/bent-over-row/" target="_blank" rel="noopener">Ver cómo se hace</a></div>
+            <div class="exercise"><span class="exercise-num">4</span><div><strong>Puente de glúteo</strong><span>Acostada, sube la cadera apretando los glúteos, sin arquear la espalda baja.</span></div><span class="exercise-reps">12–15 repeticiones</span><a class="exercise-link" href="https://www.acefitness.org/resources/everyone/exercise-library/49/glute-bridge/" target="_blank" rel="noopener">Ver cómo se hace</a></div>
+            <div class="exercise"><span class="exercise-num">5</span><div><strong>Lagartijas en la mesa</strong><span>Manos sobre una mesa muy firme y cuerpo recto. En el video las hacen en el piso; tú hazlas inclinadas.</span></div><span class="exercise-reps">8–10 repeticiones</span><a class="exercise-link" href="https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/" target="_blank" rel="noopener">Ver cómo se hace</a></div>
+            <div class="exercise"><span class="exercise-num">6</span><div><strong>Bird dog</strong><span>En cuatro apoyos, estira el brazo y la pierna contrarios sin mover la cadera.</span></div><span class="exercise-reps">8 por lado</span><a class="exercise-link" href="https://www.acefitness.org/resources/everyone/exercise-library/14/bird-dog/" target="_blank" rel="noopener">Ver cómo se hace</a></div>
+            <div class="exercise"><span class="exercise-num">7</span><div><strong>Caminata rápida en el lugar</strong><span>Ritmo ágil con los brazos activos para cerrar, sin saltos.</span></div><span class="exercise-reps">45 segundos</span></div>
+          </div>
+        </div>
+        <p class="exercise-source">Los videos son de ACE Fitness. Elige la versión más sencilla que puedas hacer con control y sin dolor.</p>
+        <div class="weeks">
+          <article class="card week"><strong>10 al 23 de diciembre</strong><p>3 sesiones con 2 vueltas al circuito. Si te recuperas bien, suma 1 o 2 repeticiones por semana.</p></article>
+          <article class="card week"><strong>24 de diciembre al 1 de enero</strong><p>Lo mínimo: 2 sesiones de 1 vuelta (unos 12 minutos) y una caminata de 15 a 20 minutos después de cada cena grande.</p></article>
+          <article class="card week"><strong>2 al 10 de enero</strong><p>Regresas a 3 sesiones. Prueba 3 vueltas solo si estás durmiendo y recuperándote bien.</p></article>
+        </div>
+        <div class="movement-plan" aria-label="Tu movimiento diario">
+          <article class="card movement-day"><strong>Después de comer</strong><span>Camina 15 minutos después de tu comida principal, 5 días a la semana.</span></article>
+          <article class="card movement-day"><strong>Tus pasos</strong><span>Mide una semana con tu teléfono y sube 1,000 pasos por semana, hasta llegar cerca de 8,000.</span></article>
+          <article class="card movement-day"><strong>En el trabajo</strong><span>Párate y muévete de 2 a 3 minutos cada hora u hora y media.</span></article>
+          <article class="card movement-day"><strong>En familia</strong><span>Una caminata o un baile de 20 minutos en Nochebuena, Año Nuevo o un fin de semana de fiesta.</span></article>
+        </div>
+        <div class="notice red-flags">
+          <h3>Tu seguridad primero</h3>
+          <p>Para la sesión si sientes dolor de pecho, mareo, desmayo, falta de aire fuera de lo normal o un dolor agudo. Si tus síntomas de tiroides no están controlados o tienes otra limitación médica, consúltalo antes de subir la intensidad.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="calendario">
+      <div class="shell">
+        <div class="section-head">
+          <div><span class="section-number">6 · Mi calendario</span><h2>Marca cada día que cumplas</h2></div>
+          <p class="section-intro">Toca el día en que cumpliste tu plan: tus comidas, tu movimiento y tu orden en las fiestas. Se guarda en tu teléfono, así que no tienes que mandármelo. Nuestra meta es llegar a 85% o más.</p>
+        </div>
+        <div class="card cal-wrap">
+          <div class="cal-head" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+          <div class="cal" id="cal" role="group" aria-label="Calendario del 10 de diciembre al 10 de enero"></div>
+          <noscript><p>Activa JavaScript en tu navegador para usar el calendario.</p></noscript>
+          <div class="counter" aria-live="polite">
+            <div class="bar" aria-hidden="true"><i id="cal-bar"></i><b></b></div>
+            <p id="cal-text">Toca un día para empezar.</p>
+          </div>
+          <div class="cal-actions"><button type="button" class="btn" id="cal-reset">Borrar mis marcas</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="seguimiento">
+      <div class="shell">
+        <div class="section-head">
+          <div><span class="section-number">7 · Seguimiento</span><h2>Lo que vas a anotar</h2></div>
+          <p class="section-intro">Un registro sencillo me ayuda a ajustar tu plan sin adivinar. No busco perfección ni que vigiles cada detalle: busco saber qué te funciona.</p>
+        </div>
+        <div class="chips">
+          <article class="card chip"><b>⚖️ Tu peso</b><span>Tres mañanas por semana, después de ir al baño y antes de desayunar. No te peses 48 a 72 horas después de una cena grande. Anota el día de tu ciclo.</span></article>
+          <article class="card chip"><b>✅ Tu cumplimiento</b><span>Cuenta los días cumplidos con todo: aceite, bebidas, botanas y probaditas. Los días de fiesta cuentan si armaste tu plato.</span></article>
+          <article class="card chip"><b>👟 Tu movimiento</b><span>Pasos diarios, sesiones completas, caminatas después de comer y horas largas sentada.</span></article>
+          <article class="card chip"><b>🫶 Tu digestión</b><span>Inflamación de 0 a 10, lo que comiste antes, tus evacuaciones y cuánto tardó en bajar.</span></article>
+          <article class="card chip"><b>😴 Tu sueño y tu estrés</b><span>Horas que dormiste y estrés de 0 a 10. Marca los días pesados o con mucha carga familiar.</span></article>
+          <article class="card chip"><b>🎉 Tus fiestas</b><span>En cada evento: qué comiste, qué hambre tenías antes (0 a 10) y cómo te sentiste después. Sin culpa: es información para la siguiente.</span></article>
+        </div>
+        <div class="grid-2 stack">
+          <article class="card card-pad">
+            <h3>Tu tiroides</h3>
+            <p>Si ya tienes tus resultados de TSH y T4 libre, mándamelos con la fecha en que te los hiciste. Si todavía no, pídeselos a tu médico en enero, con calma. Lleva también la etiqueta y la dosis exacta de lo que tomas. No empieces, renueves, suspendas ni cambies tu tratamiento sin indicación médica.</p>
+          </article>
+          <article class="card card-pad">
+            <h3>Tu sueño y tu estrés</h3>
+            <p>Diciembre suele traer menos sueño y más estrés. Intenta dormir a una hora parecida cada noche y acercarte a 7 horas. Y regálate 5 minutos al día de respiración lenta, estiramiento o una caminata sin teléfono. En los días más cargados, eso pesa más que hacer más ejercicio.</p>
+          </article>
+        </div>
+        <div class="notice amber stack">
+          <h3>El 10 de enero lo revisamos juntos</h3>
+          <p>Vemos tus promedios, tu cumplimiento y tu digestión. Si cumpliste al menos 85% y tu promedio no bajó, cambiamos una sola cosa: tu comida o tu actividad, no las dos al mismo tiempo. Si tu promedio sube de 77.8 kg, primero veremos qué parte del plan se perdió en las fiestas, antes de recortarte comida.</p>
+        </div>
+        <div class="notice red-flags">
+          <h3>Cuándo avisarme o ir con tu médico</h3>
+          <p>Si tienes inflamación fuerte o que no se quita, dolor abdominal intenso, vómito, fiebre, sangre en las heces, estreñimiento que no mejora, falta de aire, hinchazón marcada o un aumento de peso rápido que sigue después de tu menstruación.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="historial">
+      <div class="shell">
+        <div class="section-head">
+          <div><span class="section-number">8 · Historial</span><h2>Tu camino hasta hoy</h2></div>
+          <p class="section-intro">El mes 8 cerró con 0.70 kg menos. Es buena noticia, y la leo con calma: sigues dentro de tu rango habitual. Por eso este mes sumamos movimiento en lugar de recortar comida.</p>
+        </div>
+        <div class="card table-wrap">
+          <table class="history-table">
+            <thead><tr><th>Registro</th><th>Peso</th><th>Cambio</th><th>Cómo lo leo</th></tr></thead>
+            <tbody>
+              <tr><td>Mes 1</td><td>78.00 kg</td><td>—</td><td>Inicio del proceso</td></tr>
+              <tr><td>Mes 2</td><td>77.40 kg</td><td class="down">−0.60 kg</td><td>Bajaste</td></tr>
+              <tr><td>Mes 3</td><td>77.25 kg</td><td class="down">−0.15 kg</td><td>Cambio pequeño</td></tr>
+              <tr><td>Mes 4</td><td>77.44 kg</td><td>+0.19 kg</td><td>Variación leve</td></tr>
+              <tr><td>Mes 5</td><td>77.75 kg</td><td>+0.31 kg</td><td>Peso estable</td></tr>
+              <tr><td>Inicio Mes 6</td><td>77.40 kg</td><td class="down">−0.35 kg</td><td>Volviste a bajar</td></tr>
+              <tr><td>Inicio Mes 7</td><td>79.50 kg</td><td class="up">+2.10 kg</td><td>Menstruación, estrés e inflamación</td></tr>
+              <tr><td>Inicio Mes 8</td><td>78.00 kg</td><td class="down">−1.50 kg</td><td>Corregiste la subida</td></tr>
+              <tr class="current"><td>Inicio Mes 9</td><td>77.30 kg</td><td class="down">−0.70 kg</td><td>Buen cierre, dentro de tu rango</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="notice amber stack">
+          <h3>Lo que todavía podemos mejorar</h3>
+          <p>Cumplir seis días de cada siete, medir las porciones importantes, anotar los extras y las fiestas, pasar menos horas seguidas sentada, completar tu rutina nueva, cuidar tu sueño y llevar tus estudios de tiroides con tu médico.</p>
+        </div>
+        <div class="card letter stack">
+          <h3>Ely, esto quiero decirte</h3>
+          <p>Bajar 0.70 kg en un mes con tanto trabajo y movimiento familiar es una buena señal, y es resultado de tu esfuerzo. Diciembre no tiene que ser el mes en que pierdas lo que has construido, ni el mes en que te castigues.</p>
+          <p>Este plan te da rumbo: tu plato, tu caminata y tus horarios. Si un día se sale del plan, no pasa nada: la siguiente comida es la que lo ordena otra vez. Aquí estoy para acompañarte en cada paso.</p>
+          <p class="firma">Héctor Martínez</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="visual">
+      <div class="shell">
+        <div class="section-head">
+          <div><span class="section-number">9 · Tus fotos</span><h2>Tres momentos de tu proceso</h2></div>
+          <p class="section-intro">Las fotos son para recordar de dónde vienes y motivarte. No sirven para medir grasa, porque cambian la ropa, la postura, la luz y la distancia.</p>
+        </div>
+        <div class="photo-grid">
+          <figure class="card photo-card">
+            <div class="photo-frame"><img src="assets/ely-inicio-10-mar-2026.jpeg" alt="Fotografía de Elizabeth al inicio del proceso, tomada el 10 de marzo de 2026" loading="lazy"></div>
+            <figcaption class="photo-caption"><strong>10 de marzo</strong><span>Inicio del proceso · 78.00 kg.</span></figcaption>
+          </figure>
+          <figure class="card photo-card">
+            <div class="photo-frame"><img src="assets/ely-10-nov-2026.png" alt="Fotografía de Elizabeth tomada el 10 de noviembre de 2026" loading="lazy"></div>
+            <figcaption class="photo-caption"><strong>10 de noviembre</strong><span>Inicio del mes 8 · 78.00 kg.</span></figcaption>
+          </figure>
+          <figure class="card photo-card newest">
+            <div class="photo-frame"><img src="assets/ely-dic-2026.jpg" alt="Fotografía de Elizabeth de pie frente a un espejo, con pants gris y blusa rosa, diciembre de 2026" loading="lazy"></div>
+            <figcaption class="photo-caption"><strong>Diciembre 2026</strong><span>Inicio del mes 9 · 77.30 kg.</span></figcaption>
+          </figure>
+        </div>
+        <div class="notice green stack">
+          <h3>Para la próxima foto</h3>
+          <p>Tómate frente, perfil y espalda en el mismo lugar, a la misma hora, con la misma luz y distancia, con ropa parecida y sin filtros. Anota el día de tu ciclo. La próxima comparación será al terminar este mes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="compras">
+      <div class="shell">
+        <div class="section-head">
+          <div><span class="section-number">10 · Tus compras</span><h2>Lista para una semana</h2></div>
+          <p class="section-intro">Las carnes y el arroz están en cantidad de compra, antes de cocinar. Revisa siempre las etiquetas y que digan “sin gluten”. Las fechas especiales tienen su propio recuadro.</p>
+        </div>
+        <div class="shopping">
+          <article class="card shopping-group"><h3>Proteínas</h3><ul><li>Pechuga de pollo: 1000 g</li><li>Res magra: 400 g</li><li>Lomo de cerdo: 200 g</li><li>Pescado blanco (tilapia, huachinango): 650 g</li><li>Atún en agua: 3 latas</li><li>Huevos: 7 piezas</li><li>Claras: 750 g/ml</li></ul></article><article class="card shopping-group"><h3>Lácteos</h3><ul><li>Yogur griego natural: 1000 g</li><li>Queso panela: 125 g</li></ul></article><article class="card shopping-group"><h3>Cereales y tubérculos</h3><ul><li>Avena certificada sin gluten: 180 g</li><li>Arroz crudo: 210 g</li><li>Papa: 850 g</li><li>Camote: 500 g</li></ul></article><article class="card shopping-group"><h3>Verduras</h3><ul><li>Chayote: 1.5 kg</li><li>Zanahoria: 800 g</li><li>Espinaca o acelga: 700 g</li><li>Pimiento: 4 piezas</li><li>Jitomate: 5 piezas</li><li>Nopales: 200 g</li><li>Pepino: 2 piezas</li><li>Jícama: 100 g</li><li>Tomate verde, cilantro, perejil y limones</li></ul></article><article class="card shopping-group"><h3>Frutas</h3><ul><li>Mandarina: 200 g</li><li>Guayaba: 150 g</li><li>Papaya: 350 g</li><li>Fresas: 250 g</li><li>Naranja: 2 piezas</li><li>Manzana: 1 piezas</li><li>Pera: 1 pieza</li><li>Plátano: 1 pieza</li></ul></article><article class="card shopping-group"><h3>Grasas, semillas y otros</h3><ul><li>Aguacate: 3 piezas</li><li>Aceite de oliva: 70 ml</li><li>Almendras: 40 g</li><li>Nuez: 10 g</li><li>Cacao natural sin azúcar: 5 g</li><li>Ponche de frutas sin azúcar añadida: 200 ml</li></ul></article><article class="card shopping-group festive"><h3>Para las fechas especiales</h3><ul><li>Lomo de cerdo para el 24 de diciembre: 250 g crudos</li><li>Lomo de cerdo para el 31 de diciembre: 250 g crudos</li><li>Uvas: 12 piezas para el 31 de diciembre</li><li>Fruta para el ponche sin azúcar añadida: guayaba, manzana, ciruela pasa sin azúcar y canela</li><li>Una rebanada de rosca certificada sin gluten, si decides comprarla</li><li>Leche descremada: 250 ml para el 6 de enero</li><li>Opcional: vino, sidra o tequila 100% agave solo para el brindis</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="fuentes">
+      <div class="shell">
+        <details class="card simple" style="margin-top:0">
+          <summary>Fuentes en las que me apoyé</summary>
+          <div class="body">
+            <ul class="source-list">
+              <li><a href="https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-adults" target="_blank" rel="noopener">NIDDK · Consejos de salud para adultos</a></li>
+              <li><a href="https://www.niddk.nih.gov/health-information/weight-management/just-enough-food-portions" target="_blank" rel="noopener">NIDDK · Porciones de comida: elegir lo justo</a></li>
+              <li><a href="https://www.niddk.nih.gov/health-information/weight-management/choosing-a-safe-successful-weight-loss-program" target="_blank" rel="noopener">NIDDK · Programa seguro y exitoso para perder peso</a></li>
+              <li><a href="https://www.niddk.nih.gov/health-information/weight-management/staying-active-at-any-size" target="_blank" rel="noopener">NIDDK · Actividad física en cualquier talla</a></li>
+              <li><a href="https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/eating-diet-nutrition" target="_blank" rel="noopener">NIDDK · Alimentación y estreñimiento</a></li>
+              <li><a href="https://www.niddk.nih.gov/health-information/diagnostic-tests/thyroid" target="_blank" rel="noopener">NIDDK · Pruebas de la tiroides</a></li>
+              <li><a href="https://www.cdc.gov/sleep/about/" target="_blank" rel="noopener">CDC · Sueño en adultos</a></li>
+              <li><a href="https://www.acefitness.org/resources/everyone/exercise-library/" target="_blank" rel="noopener">ACE Fitness · Biblioteca de ejercicios</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">
+      <div><strong>Salud y Figura · Acompañamiento de Héctor Martínez</strong></div>
+      <a href="#contenido">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      /* Fase del mes */
+      try {
+        var el = document.getElementById('fase-hoy');
+        var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+        var d = function (m, dia, a) { return new Date(a, m - 1, dia); };
+        var ini = d(12, 10, 2026), nb = d(12, 24, 2026), fin1 = d(1, 1, 2027), fin = d(1, 10, 2027);
+        var dias = Math.round((nb - hoy) / 86400000), t = '';
+        if (hoy >= ini && hoy < nb) t = 'Hoy estás en la fase Base. ' + (dias === 1 ? 'Mañana es Nochebuena.' : 'Faltan ' + dias + ' días para Nochebuena.');
+        else if (+hoy === +nb) t = 'Hoy es Nochebuena: desayuno y comida como tu plan, y arma tu plato en la cena.';
+        else if (hoy > nb && hoy <= fin1) t = 'Hoy estás en la fase Fiestas: orden, tu plato y caminata después de cenar.';
+        else if (hoy > fin1 && hoy <= fin) t = 'Hoy estás en la fase Reinicio: vuelve a tu menú en la siguiente comida.';
+        if (t) { el.textContent = t; el.className = 'phase-now on'; }
+      } catch (e) {}
+
+      /* Pestañas */
+      document.querySelectorAll('[data-tabs]').forEach(function (box) {
+        var tabs = Array.prototype.slice.call(box.querySelectorAll('[role=tab]'));
+        var panels = Array.prototype.slice.call(box.querySelectorAll('[role=tabpanel]'));
+        function show(i, focus) {
+          tabs.forEach(function (t, j) { t.setAttribute('aria-selected', j === i ? 'true' : 'false'); t.tabIndex = j === i ? 0 : -1; });
+          panels.forEach(function (p, j) { p.hidden = j !== i; });
+          if (focus) tabs[i].focus();
+        }
+        tabs.forEach(function (t, i) {
+          t.addEventListener('click', function () { show(i); });
+          t.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight') { e.preventDefault(); show((i + 1) % tabs.length, true); }
+            if (e.key === 'ArrowLeft') { e.preventDefault(); show((i - 1 + tabs.length) % tabs.length, true); }
+          });
+        });
+        show(0);
+      });
+
+      /* Calendario */
+      var cal = document.getElementById('cal');
+      if (!cal) return;
+      var KEY = 'ely-mes9-dias', marks = {};
+      try { marks = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { marks = {}; }
+      function save() { try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch (e) {} }
+      var start = new Date(2026, 11, 10), total = 32;
+      var meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+      var mesesL = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+      var emo = { '2026-12-24': '🎄', '2026-12-25': '⭐', '2026-12-31': '🥂', '2027-01-01': '🎆', '2027-01-06': '👑' };
+      var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+      var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+      var keyOf = function (dt) { return dt.getFullYear() + '-' + pad(dt.getMonth() + 1) + '-' + pad(dt.getDate()); };
+      var offset = (start.getDay() + 6) % 7, i, btns = [];
+      for (i = 0; i < offset; i++) cal.appendChild(document.createElement('i'));
+      for (i = 0; i < total; i++) {
+        (function (i) {
+          var dt = new Date(2026, 11, 10 + i), k = keyOf(dt), b = document.createElement('button');
+          b.type = 'button'; b.dataset.k = k;
+          b.className = (emo[k] ? 'fest ' : '') + (+dt === +hoy ? 'today' : '');
+          b.setAttribute('aria-pressed', marks[k] ? 'true' : 'false');
+          b.setAttribute('aria-label', dt.getDate() + ' de ' + mesesL[dt.getMonth()]);
+          b.innerHTML = '<span class="em">' + (emo[k] || '') + '</span><span>' + dt.getDate() + '</span><small>' + meses[dt.getMonth()] + '</small>';
+          b.addEventListener('click', function () {
+            if (marks[k]) delete marks[k]; else marks[k] = 1;
+            b.setAttribute('aria-pressed', marks[k] ? 'true' : 'false'); save(); update();
+          });
+          cal.appendChild(b); btns.push({ el: b, dt: dt, k: k });
+        })(i);
+      }
+      function update() {
+        var elapsed = 0, done = 0, all = 0;
+        btns.forEach(function (o) { if (o.dt <= hoy) elapsed++; if (marks[o.k]) { all++; if (o.dt <= hoy) done++; } });
+        var base = elapsed > 0 ? elapsed : total, hechos = elapsed > 0 ? done : all;
+        var pct = Math.round(hechos / base * 100);
+        document.getElementById('cal-bar').style.width = Math.min(100, pct) + '%';
+        var txt;
+        if (all === 0) txt = 'Toca un día para empezar. Nuestra meta es llegar a 85%.';
+        else if (pct >= 85) txt = '<strong>' + hechos + ' de ' + base + ' días (' + pct + '%).</strong> Vas por arriba de la meta de 85%. Sigue así.';
+        else txt = '<strong>' + hechos + ' de ' + base + ' días (' + pct + '%).</strong> La meta es 85% o más. Cada día que marcas cuenta.';
+        document.getElementById('cal-text').innerHTML = txt;
+      }
+      update();
+      var rb = document.getElementById('cal-reset'), timer;
+      rb.addEventListener('click', function () {
+        if (rb.dataset.sure === '1') {
+          marks = {}; save(); btns.forEach(function (o) { o.el.setAttribute('aria-pressed', 'false'); }); update();
+          rb.dataset.sure = '0'; rb.textContent = 'Borrar mis marcas'; clearTimeout(timer);
+        } else {
+          rb.dataset.sure = '1'; rb.textContent = 'Toca otra vez para confirmar';
+          timer = setTimeout(function () { rb.dataset.sure = '0'; rb.textContent = 'Borrar mis marcas'; }, 4000);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
